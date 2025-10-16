@@ -1,0 +1,742 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title><%= interview.title %> Interview</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <script src="https://cdn.jsdelivr.net/gh/VapiAI/html-script-tag@latest/dist/assets/index.js" defer></script>
+
+  <style>
+    :root {
+      --primary: #4361ee;
+      --primary-light: #4895ef;
+      --primary-dark: #3f37c9;
+      --success: #4cc9f0;
+      --danger: #f72585;
+      --warning: #ff9e00;
+      --dark: #1e293b;
+      --light: #f8fafc;
+      --gray-100: #f1f5f9;
+      --gray-200: #e2e8f0;
+      --gray-300: #cbd5e1;
+      --gray-600: #475569;
+      --gray-700: #334155;
+      --gray-800: #1e293b;
+      --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+      --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+      --radius: 12px;
+      --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: var(--dark);
+      line-height: 1.6;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    .app-container {
+      display: grid;
+      grid-template-columns: 1fr 400px;
+      height: 100vh;
+      max-width: 1400px;
+      margin: 0 auto;
+      background: white;
+      box-shadow: var(--shadow-lg);
+    }
+
+    /* Header */
+    .header {
+      grid-column: 1 / -1;
+      background: white;
+      padding: 1.5rem 2rem;
+      border-bottom: 1px solid var(--gray-200);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: var(--shadow);
+    }
+
+    .header-title {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .header h1 {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--dark);
+      margin: 0;
+    }
+
+    .header-meta {
+      font-size: 0.875rem;
+      color: var(--gray-600);
+      margin-top: 0.25rem;
+    }
+
+    .timer {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: var(--gray-100);
+      padding: 0.5rem 1rem;
+      border-radius: 50px;
+      font-weight: 600;
+      color: var(--primary);
+    }
+
+    /* Main Content */
+    .main-content {
+      padding: 2rem;
+      background: var(--light);
+      display: flex;
+      flex-direction: column;
+      gap: 2rem;
+    }
+
+    .video-section {
+      display: flex;
+      gap: 2rem;
+      height: 50%;
+    }
+
+    .video-container {
+      flex: 1;
+      background: white;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      position: relative;
+      transition: var(--transition);
+    }
+
+    .video-container:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-lg);
+    }
+
+    .video-placeholder {
+      width: 100%;
+      height: 100%;
+      min-height: 300px;
+      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      color: white;
+      position: relative;
+    }
+
+    .video-icon {
+      font-size: 3rem;
+      margin-bottom: 1rem;
+      opacity: 0.9;
+    }
+
+    .video-label {
+      position: absolute;
+      bottom: 1rem;
+      left: 1rem;
+      background: rgba(0, 0, 0, 0.7);
+      color: white;
+      padding: 0.5rem 1rem;
+      border-radius: 6px;
+      font-size: 0.875rem;
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .mic-indicator {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #10b981;
+      transition: var(--transition);
+    }
+
+    .mic-indicator.active {
+      background: #ef4444;
+      animation: pulse 1.5s infinite;
+    }
+
+    @keyframes pulse {
+      0% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.2); opacity: 0.7; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    /* Controls */
+    .controls-section {
+      display: flex;
+      justify-content: center;
+      gap: 1rem;
+      margin-top: auto;
+    }
+
+    .control-btn {
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      border: none;
+      font-size: 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: var(--transition);
+      box-shadow: var(--shadow);
+      position: relative;
+    }
+
+    .control-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-lg);
+    }
+
+    .control-btn.primary {
+      background: var(--primary);
+      color: white;
+    }
+
+    .control-btn.primary:hover {
+      background: var(--primary-dark);
+    }
+
+    .control-btn.success {
+      background: var(--success);
+      color: white;
+    }
+
+    .control-btn.danger {
+      background: var(--danger);
+      color: white;
+    }
+
+    .control-btn.warning {
+      background: var(--warning);
+      color: white;
+    }
+
+    .control-btn:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .btn-label {
+      position: absolute;
+      bottom: -25px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 0.75rem;
+      color: var(--gray-600);
+      white-space: nowrap;
+    }
+
+    /* Chat Section */
+    .chat-section {
+      background: white;
+      border-left: 1px solid var(--gray-200);
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+    }
+
+    .chat-header {
+      padding: 1.5rem;
+      border-bottom: 1px solid var(--gray-200);
+      background: var(--primary);
+      color: white;
+    }
+
+    .chat-header h3 {
+      font-size: 1.125rem;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .chat-messages {
+      flex: 1;
+      overflow-y: auto;
+      padding: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .message {
+      max-width: 85%;
+      padding: 0.75rem 1rem;
+      border-radius: 1rem;
+      font-size: 0.875rem;
+      line-height: 1.4;
+      position: relative;
+      animation: fadeIn 0.3s ease-out;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .message.ai {
+      align-self: flex-start;
+      background: var(--gray-100);
+      color: var(--gray-800);
+      border-bottom-left-radius: 4px;
+    }
+
+    .message.user {
+      align-self: flex-end;
+      background: var(--primary);
+      color: white;
+      border-bottom-right-radius: 4px;
+    }
+
+    .message-system {
+      align-self: center;
+      background: var(--gray-200);
+      color: var(--gray-600);
+      font-style: italic;
+      text-align: center;
+      max-width: 70%;
+    }
+
+    .message-time {
+      font-size: 0.75rem;
+      opacity: 0.7;
+      margin-top: 0.25rem;
+    }
+
+    /* Status Indicator */
+    .status-indicator {
+      position: fixed;
+      top: 1rem;
+      right: 1rem;
+      padding: 0.5rem 1rem;
+      border-radius: 50px;
+      font-size: 0.875rem;
+      font-weight: 500;
+      z-index: 1000;
+      box-shadow: var(--shadow);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .status-connecting {
+      background: #fef3c7;
+      color: #92400e;
+    }
+
+    .status-connected {
+      background: #d1fae5;
+      color: #065f46;
+    }
+
+    .status-error {
+      background: #fee2e2;
+      color: #991b1b;
+    }
+
+    /* Questions Panel */
+    .questions-panel {
+      background: white;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 1.5rem;
+      margin-top: 1rem;
+    }
+
+    .questions-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1rem;
+    }
+
+    .questions-header h4 {
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--dark);
+    }
+
+    .question-count {
+      background: var(--primary);
+      color: white;
+      padding: 0.25rem 0.75rem;
+      border-radius: 50px;
+      font-size: 0.75rem;
+      font-weight: 500;
+    }
+
+    .question-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .question-item {
+      background: var(--gray-100);
+      padding: 1rem;
+      border-radius: 8px;
+      border-left: 4px solid transparent;
+      transition: var(--transition);
+      cursor: pointer;
+    }
+
+    .question-item:hover {
+      background: var(--gray-200);
+      border-left-color: var(--primary);
+    }
+
+    .question-item.active {
+      background: #e0f2fe;
+      border-left-color: var(--primary);
+    }
+
+    .question-text {
+      font-size: 0.875rem;
+      font-weight: 500;
+      margin-bottom: 0.5rem;
+    }
+
+    .question-meta {
+      display: flex;
+      gap: 1rem;
+      font-size: 0.75rem;
+      color: var(--gray-600);
+    }
+
+    /* Responsive Design */
+    @media (max-width: 1024px) {
+      .app-container {
+        grid-template-columns: 1fr;
+        grid-template-rows: auto 1fr auto;
+      }
+      
+      .chat-section {
+        border-left: none;
+        border-top: 1px solid var(--gray-200);
+        height: 400px;
+      }
+      
+      .video-section {
+        flex-direction: column;
+      }
+      
+      .video-container {
+        min-height: 250px;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .header {
+        padding: 1rem;
+      }
+      
+      .main-content {
+        padding: 1rem;
+      }
+      
+      .controls-section {
+        gap: 0.5rem;
+      }
+      
+      .control-btn {
+        width: 50px;
+        height: 50px;
+        font-size: 1rem;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="app-container">
+    <!-- Header -->
+    <div class="header">
+      <div class="header-title">
+        <h1>AI Interview Session</h1>
+        <div class="header-meta">
+          <%= interview.title %> • <%= interview.type %> • <%= interview.experienceLevel %> Level
+        </div>
+      </div>
+      <div class="timer">
+        <i class="far fa-clock"></i>
+        <span id="timer">00:00:00</span>
+      </div>
+    </div>
+
+    <!-- Status Indicator -->
+    <div id="statusIndicator" class="status-indicator status-connecting">
+      <i class="fas fa-circle-notch fa-spin"></i>
+      <span>Loading AI Interviewer...</span>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-content">
+      <!-- Video Section -->
+      <div class="video-section">
+        <div class="video-container">
+          <div class="video-placeholder">
+            <i class="fas fa-robot video-icon"></i>
+            <div>AI Interviewer</div>
+            <div class="video-label">
+              <div class="mic-indicator" id="aiMicIndicator"></div>
+              AI Interviewer
+            </div>
+          </div>
+        </div>
+        
+        <div class="video-container">
+          <div class="video-placeholder">
+            <i class="fas fa-user video-icon"></i>
+            <div>Your Camera</div>
+            <div class="video-label">
+              <div class="mic-indicator" id="userMicIndicator"></div>
+              You
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Questions Panel -->
+      <div class="questions-panel">
+        <div class="questions-header">
+          <h4>Interview Questions</h4>
+          <div class="question-count"><%= interview.questions.length %> Questions</div>
+        </div>
+        <div class="question-list">
+          <% interview.questions.forEach((question, index) => { %>
+            <div class="question-item <%= index === 0 ? 'active' : '' %>" data-index="<%= index %>">
+              <div class="question-text"><%= question.question %></div>
+              <div class="question-meta">
+                <span><i class="far fa-clock"></i> <%= Math.floor(interview.duration / interview.questions.length) %> min</span>
+                <span class="badge"><%= interview.type %></span>
+              </div>
+            </div>
+          <% }); %>
+        </div>
+      </div>
+
+      <!-- Controls -->
+      <div class="controls-section">
+        <button class="control-btn primary" id="startInterview">
+          <i class="fas fa-play"></i>
+          <span class="btn-label">Start</span>
+        </button>
+        
+        <button class="control-btn success" id="muteMic" disabled>
+          <i class="fas fa-microphone"></i>
+          <span class="btn-label">Mute</span>
+        </button>
+        
+        <button class="control-btn danger" id="endInterview" disabled>
+          <i class="fas fa-stop"></i>
+          <span class="btn-label">End</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Chat Section -->
+    <div class="chat-section">
+      <div class="chat-header">
+        <h3><i class="fas fa-comments"></i> Live Conversation</h3>
+      </div>
+      <div class="chat-messages" id="chatBox">
+        <div class="message message-system">
+          Welcome to your <%= interview.title %> interview. The session will include <%= interview.questions.length %> questions about <%= interview.skills.join(', ') %>.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+   let vapiInstance = null;
+let isMuted = false;
+let seconds = 0;
+let timerInterval;
+let conversationLogs = []; // ✅ store all messages here
+
+const chatBox = document.getElementById("chatBox");
+const statusIndicator = document.getElementById("statusIndicator");
+const timerElement = document.getElementById("timer");
+const startBtn = document.getElementById("startInterview");
+const muteBtn = document.getElementById("muteMic");
+const endBtn = document.getElementById("endInterview");
+const aiMicIndicator = document.getElementById("aiMicIndicator");
+const userMicIndicator = document.getElementById("userMicIndicator");
+
+// Timer functionality
+function updateTimer() {
+  const hours = Math.floor(seconds / 3600);
+  const minutes = Math.floor((seconds % 3600) / 60);
+  const remainingSeconds = seconds % 60;
+  timerElement.textContent =
+    `${String(hours).padStart(2, '0')}:${String(minutes).padStart(2, '0')}:${String(remainingSeconds).padStart(2, '0')}`;
+  seconds++;
+}
+
+// Add message to chat
+function addMessage(sender, text, isSystem = false) {
+  const messageDiv = document.createElement('div');
+  const timestamp = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+
+  if (isSystem) {
+    messageDiv.className = 'message message-system';
+  } else {
+    messageDiv.className = `message ${sender}`;
+  }
+
+  messageDiv.innerHTML = `
+    ${text}
+    <div class="message-time">${timestamp}</div>
+  `;
+
+  chatBox.appendChild(messageDiv);
+  chatBox.scrollTop = chatBox.scrollHeight;
+}
+
+// Update status indicator
+function updateStatus(status, message) {
+  statusIndicator.className = `status-indicator status-${status}`;
+  statusIndicator.innerHTML = `
+    <i class="fas fa-${getStatusIcon(status)}"></i>
+    <span>${message}</span>
+  `;
+}
+
+function getStatusIcon(status) {
+  switch (status) {
+    case 'connecting': return 'circle-notch fa-spin';
+    case 'connected': return 'check-circle';
+    case 'error': return 'exclamation-triangle';
+    default: return 'circle';
+  }
+}
+
+// Event Listeners
+startBtn.addEventListener("click", () => {
+  if (!vapiInstance) {
+    updateStatus('connecting', 'Starting interview...');
+
+    // ✅ ORIGINAL VAPI CODE - NO CHANGES
+    vapiInstance = window.vapiSDK.run({
+      apiKey: "<%= vapiKey %>",
+      assistant: "<%= assistantId %>",
+    });
+
+    // ✅ Conversation listener — record messages
+    vapiInstance.on("message", (data) => {
+      conversationLogs.push(data); // store message
+      console.log("New message:", data);
+      console.log("Full conversation so far:", conversationLogs);
+
+      // Display in chat box
+      if (data.role === "assistant") {
+        addMessage("ai", data.content);
+      } else if (data.role === "user") {
+        addMessage("user", data.content);
+      }
+    });
+
+    // Enable controls
+    muteBtn.disabled = false;
+    endBtn.disabled = false;
+    startBtn.disabled = true;
+
+    // Start timer
+    timerInterval = setInterval(updateTimer, 1000);
+
+    addMessage('system', 'Interview session started...', true);
+    addMessage('ai', 'Interview started...');
+
+    updateStatus('connected', 'Interview in progress');
+
+    // Simulate AI speaking indicator
+    setTimeout(() => {
+      aiMicIndicator.classList.add('active');
+      setTimeout(() => {
+        aiMicIndicator.classList.remove('active');
+      }, 3000);
+    }, 1000);
+  }
+});
+
+muteBtn.addEventListener("click", () => {
+  if (vapiInstance) {
+    isMuted = !isMuted;
+    // ORIGINAL VAPI CODE - NO CHANGES
+    vapiInstance.toggleMic();
+
+    const icon = muteBtn.querySelector('i');
+    const label = muteBtn.querySelector('.btn-label');
+
+    if (isMuted) {
+      icon.className = 'fas fa-microphone-slash';
+      label.textContent = 'Unmute';
+      userMicIndicator.classList.remove('active');
+      addMessage('system', 'Microphone muted', true);
+    } else {
+      icon.className = 'fas fa-microphone';
+      label.textContent = 'Mute';
+      addMessage('system', 'Microphone unmuted', true);
+    }
+  }
+});
+
+endBtn.addEventListener("click", () => {
+  if (vapiInstance) {
+    if (confirm('Are you sure you want to end the interview?')) {
+      // ORIGINAL VAPI CODE - NO CHANGES
+      vapiInstance.end();
+      vapiInstance = null;
+
+      clearInterval(timerInterval);
+      updateStatus('connected', 'Interview completed');
+      muteBtn.disabled = true;
+      endBtn.disabled = true;
+      startBtn.disabled = false;
+      aiMicIndicator.classList.remove('active');
+      userMicIndicator.classList.remove('active');
+
+      addMessage('ai', 'Interview session has ended. Thank you for your time!', true);
+
+      // ✅ Final conversation log
+      console.log("✅ Full conversation log:", conversationLogs);
+    }
+  }
+});
+
+// Initialize
+updateStatus('connecting', 'Loading AI Interviewer...');
+setTimeout(() => {
+  updateStatus('connected', 'Ready to start');
+}, 1500);
+
+// Question item click handlers
+document.querySelectorAll('.question-item').forEach(item => {
+  item.addEventListener('click', function () {
+    document.querySelectorAll('.question-item').forEach(q => q.classList.remove('active'));
+    this.classList.add('active');
+  });
+});
+
+  </script>
+</body>
+</html>

@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Dashboard</title>
+  <style>
+    body {
+      font-family: "Poppins", sans-serif;
+      margin: 0;
+      background: #f4f6f8;
+      padding: 30px;
+    }
+
+    h1 {
+      color: #333;
+      text-align: center;
+      margin-bottom: 40px;
+    }
+
+    .container {
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+
+    .create-btn {
+      display: block;
+      width: fit-content;
+      margin: 0 auto 40px;
+      padding: 12px 24px;
+      background: #007bff;
+      color: #fff;
+      border: none;
+      border-radius: 6px;
+      text-decoration: none;
+      font-weight: 600;
+      transition: background 0.2s ease;
+    }
+
+    .create-btn:hover {
+      background: #0056b3;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px;
+    }
+
+    .card {
+      background: #fff;
+      border-radius: 10px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+      padding: 20px;
+      transition: transform 0.2s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+    }
+
+    .card h3 {
+      margin: 0 0 10px;
+      color: #333;
+    }
+
+    .card p {
+      color: #666;
+      margin-bottom: 10px;
+    }
+
+    .btn-group {
+      display: flex;
+      gap: 10px;
+      margin-top: 15px;
+    }
+
+    .btn {
+      flex: 1;
+      padding: 10px;
+      border-radius: 6px;
+      text-align: center;
+      font-weight: 500;
+      cursor: pointer;
+      border: none;
+    }
+
+    .start-btn {
+      background: #28a745;
+      color: white;
+    }
+
+    .start-btn:hover {
+      background: #1e7e34;
+    }
+
+    .review-btn {
+      background: #ffc107;
+      color: black;
+    }
+
+    .review-btn:hover {
+      background: #e0a800;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Welcome, <%= user.name %> 👋</h1>
+
+    <a href="/interview/create" class="create-btn">➕ Create New Interview</a>
+
+    <h2>Your Saved Interviews</h2>
+
+    <% if (interviews && interviews.length > 0) { %>
+      <div class="cards">
+        <% interviews.forEach(i => { %>
+          <div class="card">
+            <h3><%= i.title %></h3>
+            <p><strong>Type:</strong> <%= i.type %></p>
+            <p><strong>Skills:</strong> <%= i.skills.join(", ") %></p>
+            <p><strong>Experience Level:</strong> <%= i.experience %></p>
+
+            <div class="btn-group">
+              <% if (i.status === "completed") { %>
+                <a href="/interview/review/<%= i._id %>" class="btn review-btn">📄 View Review</a>
+              <% } else { %>
+                <a href="/interview/start/<%= i._id %>" class="btn start-btn">▶️ Start Interview</a>
+              <% } %>
+            </div>
+          </div>
+        <% }) %>
+      </div>
+    <% } else { %>
+      <p style="text-align:center; color:#555;">No interviews yet. Create your first one!</p>
+    <% } %>
+  </div>
+</body>
+</html>

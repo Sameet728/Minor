@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Create Interview</title>
+</head>
+<body>
+  <h1>Create Interview</h1>
+
+  <% if (errors && errors.length > 0) { %>
+    <ul>
+      <% errors.forEach(err => { %>
+        <li><%= err.msg %></li>
+      <% }) %>
+    </ul>
+  <% } %>
+
+  <form action="/interview/create" method="POST">
+    <input type="text" name="title" placeholder="Interview Title" required><br>
+    <input type="text" name="type" placeholder="Type (e.g. Technical, HR)" required><br>
+    <input type="text" name="skills" placeholder="Skills (comma separated)" required><br>
+    <input type="text" name="experienceLevel" placeholder="Experience Level" required><br>
+    <input type="number" name="duration" placeholder="Duration (minutes)" required><br>
+    <button type="submit">Generate & Save Interview</button>
+  </form>
+
+  <a href="/dashboard">Back to Dashboard</a>
+</body>
+</html>
